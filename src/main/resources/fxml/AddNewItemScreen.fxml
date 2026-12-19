@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.sun.javafx.scene.control.*?>
+<?import java.lang.*?>
+<?import javafx.collections.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="proj.AddItemController">
+
+    <!-- Top -->
+    <top>
+        <VBox spacing="10">
+            <GridPane hgap="10" vgap="10">
+                <padding><Insets bottom="10" left="10" right="10" top="10" /></padding>
+
+                <Label style="-fx-font-weight: bold;" text="Add New Item" />
+
+                <Label text="ID" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="idField" editable="false" disable="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Name" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="itemNameField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <Label text="Area" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <ComboBox fx:id="areaCombo" promptText="Select map area" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Africa" />
+                            <String fx:value="Asia" />
+                            <String fx:value="Europe" />
+                            <String fx:value="North America" />
+                            <String fx:value="South America" />
+                            <String fx:value="Australia and Oceania" />
+                            <String fx:value="Other" />
+                            <String fx:value="Fictional" />
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+
+                <Label text="Quantity" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                <TextField fx:id="qtyField" prefHeight="25.0" prefWidth="40.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                <Label text="Buy Price" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                <TextField fx:id="buyPriceField" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                <Label text="Sell Price" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                <TextField fx:id="sellPriceField" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                <columnConstraints>
+                    <ColumnConstraints />
+                    <ColumnConstraints />
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                </rowConstraints>
+
+            </GridPane>
+        </VBox>
+    </top>
+
+    <!-- Center -->
+    <center>
+        <HBox alignment="CENTER">
+            <GridPane hgap="10" vgap="10">
+                <padding> <Insets bottom="10" left="10" right="10" top="10" /> </padding>
+
+                <Button fx:id="closeButton" maxWidth="200" onAction="#closeButtonClicked" text="Close" GridPane.columnIndex="1" />
+
+                <Button fx:id="addButton" maxWidth="200" onAction="#addItemButtonClicked" text="Add Item" GridPane.columnIndex="2" />
+                <columnConstraints>
+                    <ColumnConstraints />
+                    <ColumnConstraints />
+                    <ColumnConstraints />
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints />
+                </rowConstraints>
+            </GridPane>
+        </HBox>
+    </center>
+
+</BorderPane>

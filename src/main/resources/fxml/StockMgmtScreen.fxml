@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.collections.*?>
+
+
+<!-- fx:controller - This is the controller that is called on when using getController() for this fxml obj -->
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<GridPane xmlns="http://javafx.com/javafx"
+          xmlns:fx="http://javafx.com/fxml"
+          fx:controller="proj.StockMgmtController"
+          alignment="CENTER"
+          hgap="10"
+          vgap="10">
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <TextField fx:id="searchTextField"
+               onKeyPressed="#handleSearchEvent"
+               prefWidth="200">
+    </TextField>
+
+
+
+    <TableView
+        fx:id="stockMgmtTableView"
+        GridPane.rowIndex="1"
+        GridPane.rowSpan="8"
+        GridPane.columnSpan="2">
+        <columns>
+            <TableColumn prefWidth="75" text="ID" fx:id="tableId">
+                <cellValueFactory><PropertyValueFactory property="productID"/></cellValueFactory></TableColumn>
+            <TableColumn prefWidth="100" text="Name" fx:id="tableName">
+                <cellValueFactory><PropertyValueFactory property="name"/></cellValueFactory></TableColumn>
+            <TableColumn prefWidth="75" text="Area" fx:id="tableArea">
+                <cellValueFactory><PropertyValueFactory property="area"/></cellValueFactory></TableColumn>
+            <TableColumn prefWidth="75" text="Qty." fx:id="tableQty">
+                <cellValueFactory><PropertyValueFactory property="qty"/></cellValueFactory></TableColumn>
+            <TableColumn prefWidth="75" text="Buy Price" fx:id="tableBuyPrice">
+                <cellValueFactory><PropertyValueFactory property="buyPrice"/></cellValueFactory></TableColumn>
+            <TableColumn prefWidth="75" text="Sell Price" fx:id="tableSellPrice">
+                <cellValueFactory><PropertyValueFactory property="salePrice"/></cellValueFactory></TableColumn>
+        </columns>
+
+    </TableView>
+
+    <Button fx:id="newItemButton"
+            onAction="#newItemButtonClicked"
+            text="Add New Item"
+            GridPane.columnIndex="0"
+            GridPane.rowIndex="9"/>
+
+    <Button fx:id="printAllButton"
+            onAction="#printAllButtonClicked"
+            text="Print information"
+            GridPane.columnIndex="1"
+            GridPane.rowIndex="9"/>
+
+    <Button fx:id="cancelButton"
+            onAction="#cancelButtonClicked"
+            text="Cancel"
+            GridPane.columnIndex="0"
+            GridPane.rowIndex="10"/>
+
+    <Button fx:id="printSelectedButton"
+            onAction="#printSelectedButtonClicked"
+            text="Print selected item information"
+            disable="true"
+            GridPane.columnIndex="1"
+            GridPane.rowIndex="10"/>
+
+    <Button fx:id="searchButton"
+            onAction="#handleSearchEvent"
+            text="Search"
+            GridPane.columnIndex="1"
+            GridPane.rowIndex="0"/>
+
+
+    <Label text="Qty." GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+    <TextField fx:id="buyQtyField" GridPane.columnIndex="3" GridPane.rowIndex="3" maxWidth="30"/>
+
+
+    <Button fx:id="buyStockButton"
+            onAction="#buyStockButtonClicked"
+            disable="true"
+            text="Buy stock"
+            GridPane.columnIndex="2"
+            GridPane.rowIndex="4"
+            GridPane.columnSpan="2"/>
+
+    <Label text="Qty." GridPane.columnIndex="2" GridPane.rowIndex="6"/>
+    <TextField fx:id="sellQtyField" GridPane.columnIndex="3" GridPane.rowIndex="6" maxWidth="30"/>
+
+    <Button fx:id="sellStockButton"
+            onAction="#sellStockButtonClicked"
+            disable="true"
+            text="Sell stock"
+            GridPane.columnIndex="2"
+            GridPane.rowIndex="7"
+            GridPane.columnSpan="2"/>
+
+</GridPane>

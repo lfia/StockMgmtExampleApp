@@ -1,0 +1,21 @@
+.root {
+    -fx-background-color: pink;
+}
+
+.button {
+    -fx-text-fill: white;
+    -fx-font-family: "Arial Narrow";
+    -fx-font-weight: bold;
+    -fx-background-color: linear-gradient(#c150bf, #67274c);
+    -fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.6) , 5, 0.0, 0, 1);
+}
+
+.button:hover {
+    -fx-background-color: linear-gradient(#67274c, #c150bf);
+}
+
+#welcome-text{
+    -fx-font-family: "Comic Sans MS";
+    -fx-ft-size: 32px;
+    -fx-fonill: #DAF7A6
+}

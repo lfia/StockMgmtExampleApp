@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<?import javafx.scene.text.Text?>
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="proj.EmployeeFormController">
+
+    <!-- Top -->
+    <top>
+        <VBox spacing="10">
+            <GridPane hgap="10" vgap="10">
+                <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+                <Label text="Add Employee" style="-fx-font-weight: bold;" />
+
+                <Label text="Name:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="nameField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Username:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="usernameField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Password:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="passwordField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Administrator?" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <RadioButton fx:id="adminRadioButton" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            </GridPane>
+        </VBox>
+    </top>
+
+    <!-- Center -->
+    <center>
+        <HBox alignment="CENTER">
+            <GridPane hgap="10" vgap="10">
+                <padding> <Insets top="10" right="10" bottom="10" left="10"/> </padding>
+
+                <Button fx:id="addButton"
+                        onAction="#addEmployeeButtonClicked"
+                        text="Add Employee"
+                        maxWidth="200"
+                        GridPane.columnIndex="0"/>
+
+                <Button fx:id="cancelButton"
+                        onAction="#cancelButtonClicked"
+                        text="Cancel"
+                        maxWidth="200"
+                        GridPane.columnIndex="1"/>
+            </GridPane>
+        </HBox>
+    </center>
+
+    <!-- Bottom -->
+    <bottom>
+        <VBox spacing="5">
+            <padding> <Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <Label text="Database Contents" style="-fx-font-weight: bold;" />
+            <TextArea fx:id="outputArea" prefRowCount="10"/>
+        </VBox>
+    </bottom>
+
+</BorderPane>
